@@ -180,5 +180,5 @@ modules:
     sources:
       - type: git
         url: https://gitlab.gnome.org/donnybeelo/convey.git
-        tag: '51.1'
-        commit: b4991213f5f320d0d8a14bd19b0b16bb6053fc0f
+        tag: '51.1-1'
+        commit: d8195937bba22bb1d4aadbd387ab1a34cf4e11a8
