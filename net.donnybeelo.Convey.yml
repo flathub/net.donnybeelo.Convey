@@ -14,8 +14,10 @@ finish-args:
   - --share=network
   - --talk-name=org.gnome.Contacts
   - --talk-name=org.gnome.OnlineAccounts
-  - --talk-name=org.gnome.Settings
+  - --own-name=org.gnome.OnlineAccounts.OAuth2
   - --filesystem=xdg-desktop
+  - --filesystem=~/.gnupg
+  - --socket=gpg-agent
 
   # Folks contact and avatar support (via EDS)
   - --talk-name=org.gnome.evolution.dataserver.*
@@ -38,11 +40,26 @@ cleanup:
   - '*.a'
 
 modules:
+  # Needed by the GOA backend; flatpak-builder forbids meson from
+  # downloading GOA's librest wrap fallback.
+  - name: librest
+    buildsystem: meson
+    config-opts:
+      - --libdir=lib
+      - -Dexamples=false
+      - -Dgtk_doc=false
+      - -Dtests=false
+    sources:
+      - type: git
+        url: https://gitlab.gnome.org/GNOME/librest.git
+        tag: 0.9.1
+        commit: aa9e968e381ede159414c6338da24d61ad0b5d8b
+
   - name: gnome-online-accounts
     buildsystem: meson
     config-opts:
       - --libdir=lib
-      - -Dgoabackend=false
+      - -Dkerberos=false
     sources:
       - type: git
         url: https://gitlab.gnome.org/GNOME/gnome-online-accounts.git
@@ -163,5 +180,5 @@ modules:
     sources:
       - type: git
         url: https://gitlab.gnome.org/donnybeelo/convey.git
-        tag: '51.0'
-        commit: d24c1da859fc9cc2cfb19872b1d8e972d4dc1a20
+        tag: '51.1-1'
+        commit: d8195937bba22bb1d4aadbd387ab1a34cf4e11a8
